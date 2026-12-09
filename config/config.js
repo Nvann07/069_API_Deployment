@@ -1,12 +1,25 @@
-require('dotenv').config();
+require("dotenv").config();
 
 const development = {
-  username: process.env.DB_USERNAME || process.env.DB_USER,
-  password: process.env.DB_PASSWORD || process.env.DB_PASS,
+  username: process.env.DB_USER,
+  password: process.env.DB_PASS,
   database: process.env.DB_DATABASE,
-  host: process.env.DB_HOST || '127.0.0.1',
-  port: process.env.DB_PORT || 5432,
-  dialect: process.env.DB_DIALECT || 'postgres'
+  host: process.env.DB_HOST,
+  port: process.env.DB_PORT,
+  dialect: process.env.DB_DIALECT
 };
 
-module.exports = { development, devlopment: development };
+const production = {
+  use_env_variable: "POSTGRES_URL",
+  dialect: "postgres",
+  dialectOptions: {
+    ssl: {
+      rejectUnauthorized: false
+    }
+  }
+};
+
+module.exports = {
+  development,
+  production
+};
